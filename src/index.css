@@ -1,0 +1,671 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0A0A0E;
+  --paper: #FAFAFA;
+  --crimson: #E6002E;
+  --crimson-deep: #9E0020;
+  --teal: #06B68B;
+  --amber: #FFC21A;
+  --foughal: #0B7A4B;
+  --font-display: 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-body: 'Tajawal', 'Cairo', system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-body);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Persona 5 & Metaphor inspired sharp cutout shapes & textures */
+.p5-halftone {
+  background-image: radial-gradient(rgba(10, 10, 14, 0.32) 1.6px, transparent 1.7px);
+  background-size: 8px 8px;
+}
+
+.p5-halftone-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1.4px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+.p5-halftone-crimson {
+  background-image: radial-gradient(rgba(230, 0, 46, 0.38) 1.6px, transparent 1.7px);
+  background-size: 7px 7px;
+}
+
+.p5-stripes-dark {
+  background-image: repeating-linear-gradient(
+    -35deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 5px,
+    transparent 5px,
+    transparent 12px
+  );
+}
+
+.p5-stripes-crimson {
+  background-image: repeating-linear-gradient(
+    -35deg,
+    #E6002E 0px,
+    #E6002E 10px,
+    #0A0A0E 10px,
+    #0A0A0E 18px
+  );
+}
+
+.p5-border {
+  border: 3px solid #0A0A0E;
+}
+
+.p5-border-white {
+  border: 3px solid #FAFAFA;
+}
+
+.p5-shadow-ink {
+  box-shadow: 6px 6px 0px #0A0A0E;
+}
+
+.p5-shadow-crimson {
+  box-shadow: 5px 5px 0px #E6002E;
+}
+
+.p5-shadow-teal {
+  box-shadow: 5px 5px 0px #06B68B;
+}
+
+.p5-shadow-amber {
+  box-shadow: 5px 5px 0px #FFC21A;
+}
+
+.p5-shadow-double {
+  box-shadow:
+    0 0 0 3px #FAFAFA,
+    6px 6px 0 3px #0A0A0E;
+}
+
+.p5-slab-left {
+  clip-path: polygon(0 4%, 100% 0, 96% 100%, 2% 94%);
+}
+
+.p5-slab-right {
+  clip-path: polygon(3% 0, 100% 6%, 97% 95%, 0 100%);
+}
+
+.p5-ribbon-bar {
+  clip-path: polygon(2% 0%, 100% 0%, 98% 100%, 0% 100%);
+}
+
+.p5-speech-bubble {
+  clip-path: polygon(0% 12%, 100% 0%, 98% 82%, 82% 84%, 74% 100%, 69% 84%, 2% 88%);
+}
+
+.p5-star-burst {
+  clip-path: polygon(
+    50% 0%, 62% 24%, 92% 10%, 75% 38%,
+    100% 50%, 75% 64%, 94% 92%, 63% 76%,
+    50% 100%, 38% 76%, 8% 92%, 25% 62%,
+    0% 48%, 25% 36%, 6% 10%, 37% 24%
+  );
+}
+
+.p5-card-tilt-ali {
+  transform: skewX(-6deg) rotate(-1.6deg);
+}
+
+.p5-card-tilt-blevarko {
+  transform: skewX(-6deg) rotate(1.4deg);
+}
+
+.p5-unskew {
+  transform: skewX(6deg);
+}
+
+.p5-btn {
+  transition: transform 150ms cubic-bezier(0.2, 1.45, 0.35, 1), box-shadow 140ms ease, filter 140ms ease;
+}
+
+.p5-btn:hover {
+  transform: translate(-2px, -2px) skewX(-6deg) scale(1.03);
+}
+
+.p5-btn:active {
+  transform: translate(3px, 3px) skewX(-6deg) scale(0.96);
+}
+
+.p5-btn-flat {
+  transition: transform 130ms cubic-bezier(0.2, 1.4, 0.35, 1), box-shadow 130ms ease;
+}
+
+.p5-btn-flat:hover {
+  transform: translate(-1px, -2px) scale(1.05);
+}
+
+.p5-btn-flat:active {
+  transform: translate(2px, 2px) scale(0.93);
+}
+
+/* Text outlines */
+.p5-stroke-ink {
+  text-shadow:
+    -2px -2px 0 #0A0A0E,
+     2px -2px 0 #0A0A0E,
+    -2px  2px 0 #0A0A0E,
+     2px  2px 0 #0A0A0E,
+     4px  4px 0 #0A0A0E;
+}
+
+.p5-stroke-crimson {
+  text-shadow:
+    -2px -2px 0 #0A0A0E,
+     2px -2px 0 #0A0A0E,
+    -2px  2px 0 #0A0A0E,
+     2px  2px 0 #0A0A0E,
+     5px  5px 0 #E6002E;
+}
+
+/* Animations */
+@keyframes p5SlamLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-90px) skewX(-18deg) rotate(-5deg) scale(0.88);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(8px) skewX(-4deg) rotate(0.5deg) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) skewX(-6deg) rotate(-1.6deg) scale(1);
+  }
+}
+
+@keyframes p5SlamRight {
+  0% {
+    opacity: 0;
+    transform: translateX(90px) skewX(18deg) rotate(5deg) scale(0.88);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(-8px) skewX(-4deg) rotate(-0.5deg) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) skewX(-6deg) rotate(1.4deg) scale(1);
+  }
+}
+
+@keyframes p5SlamCmd {
+  0% {
+    opacity: 0;
+    transform: translateX(64px) skewX(-16deg) scale(0.85);
+  }
+  68% {
+    opacity: 1;
+    transform: translateX(-6px) skewX(-5deg) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) skewX(-6deg) scale(1);
+  }
+}
+
+@keyframes p5Pop {
+  0% {
+    transform: scale(1) skewX(-6deg);
+  }
+  40% {
+    transform: scale(1.24) rotate(-2.5deg) skewX(-9deg);
+  }
+  72% {
+    transform: scale(0.95) rotate(1deg) skewX(-5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg) skewX(-6deg);
+  }
+}
+
+@keyframes p5SpeechPop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.42) rotate(-12deg) skewX(-10deg);
+  }
+  16% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.16) rotate(-2deg) skewX(-6deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.0) rotate(-1deg) skewX(-5deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.02) rotate(-1deg) skewX(-5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-18px) scale(0.88) rotate(3deg);
+  }
+}
+
+@keyframes p5SlashWipe {
+  0% {
+    transform: translateX(-118%) skewX(-22deg);
+  }
+  42% {
+    transform: translateX(-2%) skewX(-22deg);
+  }
+  58% {
+    transform: translateX(2%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(118%) skewX(-22deg);
+  }
+}
+
+@keyframes p5TitleSway {
+  0%, 100% {
+    transform: rotate(-3deg) skewX(-6deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-1.5deg) skewX(-6deg) translateY(-5px);
+  }
+}
+
+@keyframes p5BurstSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(10deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes p5SpeedLine {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.anim-p5-left {
+  animation: p5SlamLeft 420ms cubic-bezier(0.2, 1.35, 0.35, 1) both;
+}
+
+.anim-p5-right {
+  animation: p5SlamRight 420ms cubic-bezier(0.2, 1.35, 0.35, 1) both;
+}
+
+.anim-p5-cmd {
+  animation: p5SlamCmd 340ms cubic-bezier(0.18, 1.35, 0.32, 1) both;
+}
+
+.anim-p5-pop {
+  animation: p5Pop 290ms cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+
+.anim-p5-speech {
+  animation: p5SpeechPop 1050ms cubic-bezier(0.18, 1.28, 0.32, 1) forwards;
+}
+
+.anim-p5-slash {
+  animation: p5SlashWipe 520ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  will-change: transform;
+}
+
+.anim-p5-title {
+  animation: p5TitleSway 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-p5-burst {
+  animation: p5BurstSpin 2.6s ease-in-out infinite;
+}
+
+.anim-p5-speed {
+  animation: p5SpeedLine 340ms linear infinite;
+}
+
+@keyframes p5BarFlow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(36px, 0, 0);
+  }
+}
+
+@keyframes p5EdgePulse {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scaleY(1) skewX(-16deg) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.22) skewX(-16deg) translate3d(0, 0, 0);
+  }
+}
+
+.p5-bar-stripes {
+  overflow: hidden;
+}
+
+.p5-bar-stripes::before {
+  content: '';
+  position: absolute;
+  inset: 0 -36px 0 -36px;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 255, 255, 0.24) 0px,
+    rgba(255, 255, 255, 0.24) 7px,
+    transparent 7px,
+    transparent 16px
+  );
+  background-size: 36px 36px;
+  animation: p5BarFlow 0.7s linear infinite;
+  will-change: transform;
+}
+
+.p5-bar-edge {
+  animation: p5EdgePulse 0.9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.p5-progress-glow-gold {
+  box-shadow: 0 0 14px rgba(255, 194, 26, 0.5), 5px 5px 0px #E6002E;
+}
+
+.p5-progress-glow-teal {
+  box-shadow: 0 0 16px rgba(6, 182, 139, 0.65), 5px 5px 0px #FFC21A;
+}
+
+.gpu-layer {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+/* ================= 60FPS MENU PANEL & ROLE ENTRY TRANSITIONS ================= */
+.p5-menu-panel {
+  transform: translate3d(var(--panel-tx, -36%), 0, 0);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.p5-char-wrap {
+  transform: translate3d(calc(var(--char-x, 24vw) - 50%), 0, 0) scale(var(--char-scale, 0.8));
+  transform-origin: bottom center;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes p5EntryBgWipe {
+  0% {
+    transform: translate3d(-115%, 0, 0) skewX(-14deg);
+  }
+  32% {
+    transform: translate3d(0%, 0, 0) skewX(-14deg);
+  }
+  64% {
+    transform: translate3d(0%, 0, 0) skewX(-14deg);
+  }
+  100% {
+    transform: translate3d(115%, 0, 0) skewX(-14deg);
+  }
+}
+
+@keyframes p5EntryCutout {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120px, 24px, 0) scale(0.92);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  66% {
+    opacity: 1;
+    transform: translate3d(18px, 0px, 0) scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(140px, -16px, 0) scale(1.08);
+  }
+}
+
+@keyframes p5EntryBanner {
+  0% {
+    opacity: 0;
+    transform: translate3d(80px, 0, 0) skewX(-12deg) rotate(-3deg) scale(0.84);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewX(-8deg) rotate(-3deg) scale(1.04);
+  }
+  66% {
+    opacity: 1;
+    transform: translate3d(-6px, 0, 0) skewX(-8deg) rotate(-3deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-120px, 0, 0) skewX(-12deg) rotate(-3deg) scale(0.92);
+  }
+}
+
+@keyframes p5EntryFlash {
+  0%, 100% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.72;
+  }
+  42% {
+    opacity: 0;
+  }
+}
+
+.anim-p5-entry-wipe {
+  animation: p5EntryBgWipe 620ms cubic-bezier(0.68, 0, 0.24, 1) forwards;
+  will-change: transform;
+}
+
+.anim-p5-entry-cutout {
+  animation: p5EntryCutout 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.anim-p5-entry-banner {
+  animation: p5EntryBanner 620ms cubic-bezier(0.2, 1.15, 0.35, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.anim-p5-entry-flash {
+  animation: p5EntryFlash 620ms ease-out forwards;
+  will-change: opacity;
+}
+
+/* ================= ALLEY TURN & PARKOUR UI POLISH (GPU-ONLY) ================= */
+@keyframes p5AlleyTurn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) skewX(-10deg) scale(0.84);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewX(-8deg) scale(1.06);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewX(-8deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) skewX(-10deg) scale(0.92);
+  }
+}
+
+@keyframes p5ParkourPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.76) rotate(-3deg);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.08) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes p5ArrowUp {
+  0%, 100% { transform: translate3d(0, 3px, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes p5ArrowDown {
+  0%, 100% { transform: translate3d(0, -3px, 0); }
+  50% { transform: translate3d(0, 6px, 0); }
+}
+
+@keyframes p5ArrowLeft {
+  0%, 100% { transform: translate3d(3px, 0, 0); }
+  50% { transform: translate3d(-6px, 0, 0); }
+}
+
+@keyframes p5ArrowRight {
+  0%, 100% { transform: translate3d(-3px, 0, 0); }
+  50% { transform: translate3d(6px, 0, 0); }
+}
+
+@keyframes p5ParkourResult {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.68) skewX(-10deg);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) scale(1.14) skewX(-8deg);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.0) skewX(-8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) scale(0.9) skewX(-8deg);
+  }
+}
+
+@keyframes p5UrgencyPulse {
+  0%, 100% { transform: skewX(-6deg) scale(1); }
+  50% { transform: skewX(-6deg) scale(1.09); }
+}
+
+.anim-p5-alley-turn {
+  animation: p5AlleyTurn 1300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.anim-p5-parkour-in {
+  animation: p5ParkourPop 220ms cubic-bezier(0.2, 1.35, 0.35, 1) both;
+  will-change: transform, opacity;
+}
+
+.anim-p5-arrow-up {
+  animation: p5ArrowUp 520ms ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-p5-arrow-down {
+  animation: p5ArrowDown 520ms ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-p5-arrow-left {
+  animation: p5ArrowLeft 520ms ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-p5-arrow-right {
+  animation: p5ArrowRight 520ms ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-p5-parkour-result {
+  animation: p5ParkourResult 680ms cubic-bezier(0.2, 1.25, 0.35, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.anim-p5-urgency {
+  animation: p5UrgencyPulse 620ms ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-p5-left,
+  .anim-p5-right,
+  .anim-p5-cmd,
+  .anim-p5-pop,
+  .anim-p5-title,
+  .anim-p5-burst,
+  .anim-p5-speed,
+  .p5-bar-stripes,
+  .p5-bar-edge,
+  .p5-menu-panel,
+  .p5-char-wrap,
+  .anim-p5-entry-wipe,
+  .anim-p5-entry-cutout,
+  .anim-p5-entry-banner,
+  .anim-p5-entry-flash,
+  .anim-p5-alley-turn,
+  .anim-p5-parkour-in,
+  .anim-p5-arrow-up,
+  .anim-p5-arrow-down,
+  .anim-p5-arrow-left,
+  .anim-p5-arrow-right,
+  .anim-p5-parkour-result,
+  .anim-p5-urgency {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

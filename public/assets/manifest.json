@@ -1,0 +1,15 @@
+{
+  "textures": {
+    "roads": {},
+    "buses": {},
+    "signs": {},
+    "buildings": {},
+    "ui": {}
+  },
+  "models": {},
+  "cutscenes": {
+    "catchup": "/assets/cutscenes/catchup.mp4",
+    "deep": "/assets/cutscenes/deep.mp4",
+    "win": "/assets/cutscenes/win.mp4"
+  }
+}
